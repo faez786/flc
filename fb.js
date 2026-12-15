@@ -1,7 +1,7 @@
 // তথ্য ডিভাইসেই এনক্রিপ্ট হয়; Firebase-এ শুধু অপাঠ্য লেখা জমা থাকে
-let fbUser=null,fbErr='',fbRef=null,fbReady=false;
+let fbAuthed=false,fbUser=null,fbErr='',fbRef=null,fbReady=false;
 const fbOn=!!(window.firebase&&window.FBCFG);
-if(fbOn)firebase.initializeApp(window.FBCFG);
+if(fbOn){firebase.initializeApp(window.FBCFG);firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})}
 
 const b64=a=>{let s='';new Uint8Array(a).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
 const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -47,6 +47,7 @@ function resume(){
 function fbCard(){
  let body;
  if(!fbOn)body='সিঙ্ক এখনো চালু করা হয়নি, অথবা ইন্টারনেট নেই।';
+ else if(!fbAuthed)body='লগইন যাচাই হচ্ছে…';
  else if(!fbUser)body='নিজের Gmail দিয়ে লগইন করুন। তথ্য এনক্রিপ্ট হয়ে জমা হয়, তাই অ্যাপ-পরিচালকও পড়তে পারে না।<br><button data-fb="in">Google দিয়ে লগইন</button>';
  else if(!fbReady)body=`${fbUser.email}<br>সিঙ্ক-পাসওয়ার্ড দিন (কমপক্ষে ৮ অক্ষর, সব ডিভাইসে একই)। Gmail-এর পাসওয়ার্ড দেবেন না। ভুলে গেলে উদ্ধার করা যাবে না।<input id=fbpw type=password autocomplete=off><button data-fb="pw">চালু করুন</button> <button class=g data-fb="reset">পাসওয়ার্ড ভুলে গেছি</button> <button class=g data-fb="out">লগআউট</button>`;
  else body=`${fbUser.email}<br>স্বয়ংক্রিয় সিঙ্ক: <b>${syncSt}</b><br><button class=g data-fb="out">লগআউট</button>`;
@@ -54,7 +55,7 @@ function fbCard(){
 }
 if(fbOn){
  firebase.auth().onAuthStateChanged(u=>{
-  fbUser=u;
+  fbUser=u;fbAuthed=true;
   if(!u){soft();return}
   const old=localStorage.getItem('flcuid');
   localStorage.setItem('flcuid',u.uid);
