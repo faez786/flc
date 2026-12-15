@@ -71,7 +71,7 @@ const FLCHTML=/*F*/"<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n<meta charset=\
 const SAMPLE=[['05:30','ঘুম থেকে ওঠা, পানি','0123456'],['06:00','প্রার্থনা বা ধ্যান','0123456'],['06:30','ব্যায়াম','0123456'],['07:30','গোসল ও নাস্তা','0123456'],['09:00','মূল কাজ বা পড়াশোনা','0123456'],['13:00','দুপুরের খাবার ও বিশ্রাম','0123456'],['17:00','হাঁটা বা খেলা','0123456'],['19:30','পরিবারের সাথে সময়','0123456'],['22:00','ঘুম','0123456']];
 const mk=a=>a.map(x=>({id:uid(),t:x[0],n:x[1],d:x[2]}));
 function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}
-if(!S||!S.v)S={v:1,ref:'bd',routine:mk(SAMPLE),rem:[],todo:[],notes:[],chk:{}};REF=S.ref||'bd'}
+if(!S||!S.v)S={v:1,ref:'bd',routine:[],rem:[],todo:[],notes:[],chk:{}};REF=S.ref||'bd'}
 const SECS={routine:()=>S.routine,rem:()=>S.rem,todo:()=>S.todo,notes:()=>S.notes,misc:()=>({ov:S.ov||{},once:S.once||[],chk:S.chk||{},ref:S.ref,order:S.order||null})};
 const hs=j=>{let h=0;for(let i=0;i<j.length;i++)h=(h*31+j.charCodeAt(i))|0;return h+':'+j.length};
 let CL=null,syncSt='',pulled=false,tmr=0,watching=false;const H={},dirty={};
